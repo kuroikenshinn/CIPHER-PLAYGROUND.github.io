@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060606">
+<title>Cipher Playground</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="top"><h1>CIPHER PLAYGROUND</h1></header>
+
+  <section class="panel">
+    <label for="cipher">Şifre</label>
+    <select id="cipher"></select>
+    <p class="desc" id="desc"></p>
+    <div class="params" id="params"></div>
+    <div class="modes">
+      <button type="button" id="modeEnc" aria-pressed="true">Şifrele</button>
+      <button type="button" id="modeDec" aria-pressed="false">Çöz</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <label for="input">Girdi</label>
+    <textarea id="input" rows="4" spellcheck="false" placeholder="Metni buraya yaz..."></textarea>
+    <label for="output">Çıktı</label>
+    <textarea id="output" rows="4" spellcheck="false" readonly></textarea>
+    <p class="error" id="error" role="alert"></p>
+    <div class="row">
+      <button type="button" id="swap" class="main">Çıktıyı girdiye al</button>
+      <button type="button" id="copy">Kopyala</button>
+      <button type="button" id="clear">Temizle</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Frekans analizi (şifreli metin)</h2>
+    <div class="freq" id="freq" aria-label="Harf frekansı"></div>
+    <p class="note" id="freqNote"></p>
+  </section>
+
+  <section class="panel" id="brutePanel" hidden>
+    <h2>Caesar kaba kuvvet: tüm kaydırmalar</h2>
+    <ul class="brute" id="brute"></ul>
+  </section>
+</main>
+<script src="src/ciphers.js"></script>
+<script src="src/app.js"></script>
+<script>
+  if (!document.getElementById("cipher").options.length) {
+    document.getElementById("desc").textContent = "Şifre listesi yüklenemedi. src/ciphers.js ve src/app.js dosyalarının src/ klasöründe olduğundan emin ol.";
+  }
+</script>
+</body>
+</html>
