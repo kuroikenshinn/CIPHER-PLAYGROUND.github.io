@@ -6,6 +6,8 @@
 
 A small, tested, dependency-free JavaScript library of classic ciphers and encodings, plus a browser playground to try them out. The same code runs in the browser and in Node.js.
 
+Error solver: "Failed to load the cipher list. Make sure that src/ciphers.js and src/app.js are located in the src/ directory."
+
 ## Ciphers
 
 | Cipher | Parameters | Notes |
